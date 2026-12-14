@@ -19,7 +19,17 @@ async function fetchWebmentions(since, perPage = 10000) {
   if (since) {
     url += `&since=${since}`; // only fetch new mentions
   }
-  const response = await fetch(url);
+  let response;
+  try {
+    response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+  } catch (err) {
+    // A network failure must not fail the build: the caller falls back to
+    // the cached webmentions. Log the cause, never the URL with its token.
+    console.warn(
+      `>>> could not reach ${API}, using cached webmentions: ${err.cause?.code ?? err.cause?.message ?? err.message}`
+    );
+    return null;
+  }
   if (response.ok) {
     const feed = await response.json();
     console.log(
@@ -27,7 +37,9 @@ async function fetchWebmentions(since, perPage = 10000) {
     );
     return feed;
   } else {
-    console.error('Could not fetch ' + url);
+    console.error(
+      `>>> ${API} answered ${response.status}, using cached webmentions`
+    );
   }
   return null;
 }
