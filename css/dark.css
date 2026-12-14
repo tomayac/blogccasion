@@ -13,12 +13,22 @@
   --pagefind-ui-text: hsl(0deg 0% 90%);
   --pagefind-ui-border: hsl(0deg 0% 28%);
   --pagefind-ui-primary: hsl(26deg 100% 60%);
+  --note-gradient: linear-gradient(
+    to bottom,
+    hsl(46deg 100% 54%),
+    hsl(22deg 100% 58%)
+  );
   --link-glow: hsl(26deg 100% 60% / 32%);
 }
 
 @supports (color: color(display-p3 0 0 0)) {
   :root {
     --link-color: color(display-p3 1 0.44 0.02);
+    --note-gradient: linear-gradient(
+      to bottom,
+      color(display-p3 1 0.7 0.01),
+      color(display-p3 1 0.28 0.04)
+    );
   }
 }
 

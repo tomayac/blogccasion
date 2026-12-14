@@ -252,6 +252,67 @@ blockquote::before {
   left: -2.5rem;
 }
 
+/*
+ * Notes, in the spirit of GitHub's alerts. Use `<aside class="note">` for a
+ * plain note, and add `note-tip`, `note-important`, `note-warning`, or
+ * `note-caution` for the other kinds. The label (for example,
+ * `<strong>Note:</strong>`) is part of the content.
+ */
+.note {
+  --note-color: var(--link-color);
+  --note-border: var(--note-gradient);
+
+  max-width: 70ch;
+  margin-block: 1.5rem;
+  padding: 0.75rem var(--padding) 0.75rem calc(var(--padding) + 0.25rem);
+  border-radius: 0.25rem;
+
+  /* The start edge is a background strip so it can show a gradient and still
+   * follow `border-radius`. */
+  background:
+    var(--note-border) 0 0 / 0.25rem 100% no-repeat,
+    color-mix(in srgb, var(--note-color) 8%, transparent);
+}
+
+.note-tip,
+.note-important,
+.note-warning,
+.note-caution {
+  --note-border: linear-gradient(
+    to bottom,
+    color-mix(in oklch, var(--note-color), white 35%),
+    var(--note-color)
+  );
+}
+
+.note > :first-child {
+  margin-block-start: 0;
+}
+
+.note > :last-child {
+  margin-block-end: 0;
+}
+
+.note > :first-child > strong:first-child {
+  color: var(--note-color);
+}
+
+.note-tip {
+  --note-color: hsl(137deg 55% 40%);
+}
+
+.note-important {
+  --note-color: hsl(262deg 60% 58%);
+}
+
+.note-warning {
+  --note-color: hsl(40deg 90% 42%);
+}
+
+.note-caution {
+  --note-color: hsl(355deg 75% 52%);
+}
+
 .tag-cloud {
   display: flex;
   flex-wrap: wrap;
@@ -369,7 +430,7 @@ main {
   grid-area: content;
 }
 
-aside {
+:where(.container) > aside {
   grid-area: aside;
 }
 
@@ -384,7 +445,7 @@ aside {
 }
 
 nav,
-aside,
+:where(.container) > aside,
 main {
   background-color: var(--main-background-color);
   padding: var(--padding);
@@ -402,7 +463,7 @@ svg.icon {
 }
 
 nav ul,
-aside ul,
+:where(.container) > aside ul,
 footer ul {
   list-style: none;
   padding: 0;
@@ -576,7 +637,7 @@ dark-mode-toggle {
       auto; /* footer */
   }
 
-  aside ul,
+  :where(.container) > aside ul,
   nav ul {
     margin-block-start: 0;
   }
@@ -590,7 +651,7 @@ dark-mode-toggle {
     margin-block-end: calc(2 * var(--padding));
   }
 
-  aside ul li,
+  :where(.container) > aside ul li,
   footer ul li {
     margin-block-end: 0.1rem;
   }
@@ -604,7 +665,7 @@ dark-mode-toggle {
   }
 
   nav,
-  aside,
+  :where(.container) > aside,
   main {
     padding: var(--padding);
   }
